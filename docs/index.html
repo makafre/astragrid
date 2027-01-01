@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstraGrid · Developer guide</title>
+  <link rel="stylesheet" href="reference.css">
+  <script defer src="demo.js" data-theme="dark"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="reference/install.html">Install</a>
+    <a href="#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<div class="intro">
+  <h1>AstraGrid for PHP and MySQL</h1>
+  <p>AstraGrid turns the results of a MySQL query into an interactive grid on your PHP page. By loading one page of records at a time, it keeps large datasets quick to browse while allowing users to search the entire result set as they type.</p>
+  <p>Users can sort and resize columns or add and edit records directly in the grid. As a developer, you decide which fields are editable, provide default values and dropdown lists, and define how changes are validated in PHP.</p>
+  <p>JavaScript formatters give you control over how data appears, whether you're displaying prices, creating links or calculating additional values. When users export to Excel or PDF, the file includes all matching rows with the labels they see on screen. You choose which columns to include.</p>
+  <p class="versions">Supports PHP 8.4, 8.5 and 8.6.</p>
+</div>
+<section class="demo" aria-labelledby="try">
+  <div class="demo-controls">
+    <div>
+      <h2 id="try">Try it with sample products</h2>
+      <p>Choose a pencil to edit a row. This offline demo keeps changes in your browser until you reload the page.</p>
+    </div>
+    <div class="themes" role="radiogroup" aria-label="AstraGrid theme">
+      <label><input type="radio" name="theme" value="light" autocomplete="off">Light</label>
+      <label><input type="radio" name="theme" value="light-blue" autocomplete="off">Light blue</label>
+      <label><input type="radio" name="theme" value="light-grey" autocomplete="off">Light grey</label>
+      <label><input type="radio" name="theme" value="dark" autocomplete="off" checked>Dark</label>
+    </div>
+  </div>
+  <div id="products">
+    <php-grid data-name="products" lang="en">Enable JavaScript to try the sample grid.</php-grid>
+  </div>
+</section>
+<div class="title" id="reference">
+  <h2>Functions and settings</h2>
+  <div class="examples">
+    <a class="start" href="reference/start.html">Create your first grid →</a>
+    <a class="report" href="reference/sales.html">Build a report with calculated columns →</a>
+    <a class="inventory" href="reference/inventory.html">Add and edit data inline →</a>
+  </div>
+</div>
+<details class="sections">
+  <summary>Jump to a section</summary>
+  <nav aria-label="Reference sections">
+    <a href="#php">PHP</a>
+    <a href="#javascript">JavaScript</a>
+    <a href="#downloads">Export settings</a>
+    <a href="#layout">Layout</a>
+    <a href="#add-and-edit">Add and Edit</a>
+    <a href="#integration">Site integration</a>
+    <a href="#site-settings">Site settings</a>
+    <a href="#column-settings">Column settings</a>
+    <a href="#browsing">Browsing</a>
+    <a href="#field-rules">Field rules</a>
+  </nav>
+</details>
+<div class="index">
+<div>
+<section class="group" id="php"><h2>PHP</h2>
+  <a href="reference/new.html"><code>new AstraGrid()</code><span>Create a grid</span></a>
+  <a href="reference/configure.html"><code>AstraGrid::configure()</code><span>Site defaults</span></a>
+  <a href="reference/assets.html"><code>AstraGrid::assets()</code><span>Load CSS and JS</span></a>
+  <a href="reference/loading.html"><code>How grid requests work</code><span>Load and update rows</span></a>
+  <a href="reference/display.html"><code>display()</code><span>Show the grid</span></a>
+  <a href="reference/column.html"><code>column()</code><span>Format a column</span></a>
+  <a href="reference/hide.html"><code>hide()</code><span>Hide a column</span></a>
+  <a href="reference/layout.html"><code>layout()</code><span>Size and spacing</span></a>
+  <a href="reference/add-column.html"><code>addColumn()</code><span>Add a custom column</span></a>
+  <a href="reference/on-load.html"><code>onLoad()</code><span>Run code after display</span></a>
+  <a href="reference/exports.html"><code>exports()</code><span>Enable PDF and Excel</span></a>
+  <a href="reference/write-to.html"><code>writeTo()</code><span>Enable Add and Edit</span></a>
+</section>
+<section class="group" id="javascript"><h2>JavaScript</h2>
+  <a href="reference/init.html"><code>AstraGrid.init()</code><span>Start a grid added later</span></a>
+  <a href="reference/refresh.html"><code>AstraGrid.refresh()</code><span>Update rows</span></a>
+</section>
+<section class="group" id="downloads"><h2>Export settings</h2>
+  <a href="reference/export.html"><code>export</code><span>Include a column</span></a>
+  <a href="reference/inputs.html"><code>inputs</code><span>Extra formatter values</span></a>
+  <a href="reference/excel-type.html"><code>excelType</code><span>Excel cell type</span></a>
+  <a href="reference/excel-format.html"><code>excelFormat</code><span>Excel number or date format</span></a>
+  <a href="reference/pdf-repeat.html"><code>pdfRepeat</code><span>Repeat a column in PDF</span></a>
+</section>
+</div>
+<div>
+<section class="group" id="layout"><h2>Layout</h2>
+  <a href="reference/page-size.html"><code>pageSize</code><span>Rows per page</span></a>
+  <a href="reference/width.html"><code>width</code><span>Maximum width</span></a>
+  <a href="reference/row-height.html"><code>rowHeight</code><span>Row height</span></a>
+  <a href="reference/header-height.html"><code>headerHeight</code><span>Heading row</span></a>
+  <a href="reference/toolbar-height.html"><code>toolbarHeight</code><span>Toolbar height</span></a>
+  <a href="reference/font-size.html"><code>fontSize</code><span>Text size</span></a>
+  <a href="reference/header-font-size.html"><code>headerFontSize</code><span>Heading text</span></a>
+  <a href="reference/line-height.html"><code>lineHeight</code><span>Line spacing</span></a>
+  <a href="reference/padding.html"><code>padding</code><span>Cell spacing</span></a>
+  <a href="reference/icon-size.html"><code>iconSize</code><span>Icon size</span></a>
+  <a href="reference/striped.html"><code>striped</code><span>Alternate rows</span></a>
+  <a href="reference/search-height.html"><code>searchHeight</code><span>Search row height</span></a>
+</section>
+<section class="group" id="add-and-edit"><h2>Add and Edit</h2>
+  <a href="reference/add.html"><code>add</code><span>Fields for new rows</span></a>
+  <a href="reference/edit.html"><code>edit</code><span>Fields you can change</span></a>
+  <a href="reference/add-values.html"><code>addValues</code><span>Values set by the site</span></a>
+  <a href="reference/rules.html"><code>rules</code><span>Field settings</span></a>
+  <a href="reference/validate.html"><code>validate</code><span>Check values in PHP</span></a>
+</section>
+<section class="group" id="integration"><h2>Site integration</h2>
+  <a href="reference/install.html"><code>Installation</code><span>Connect to MySQL</span></a>
+  <a href="troubleshooting.html"><code>Troubleshooting</code><span>Fix common problems</span></a>
+</section>
+</div>
+<div>
+<section class="group" id="site-settings"><h2>Site settings</h2>
+  <a href="reference/theme.html"><code>theme</code><span>Color scheme</span></a>
+  <a href="reference/language.html"><code>language</code><span>Control labels</span></a>
+  <a href="reference/debug.html"><code>debug</code><span>Error details</span></a>
+</section>
+<section class="group" id="column-settings"><h2>Column settings</h2>
+  <a href="reference/title.html"><code>title</code><span>Column heading</span></a>
+  <a href="reference/column-width.html"><code>width</code><span>Column width</span></a>
+  <a href="reference/align.html"><code>align</code><span>Text alignment</span></a>
+  <a href="reference/expose.html"><code>expose</code><span>Hidden values</span></a>
+  <a href="reference/labels.html"><code>labels</code><span>Display names for codes</span></a>
+  <a href="reference/formatter.html"><code>formatter</code><span>Format a cell</span></a>
+  <a href="reference/before.html"><code>before</code><span>Insert before a field</span></a>
+  <a href="reference/after.html"><code>after</code><span>Insert after a field</span></a>
+</section>
+<section class="group" id="browsing"><h2>Browsing</h2>
+  <a href="reference/search.html"><code>Search</code><span>Find matching rows</span></a>
+  <a href="reference/sort.html"><code>Sort</code><span>Change the order</span></a>
+  <a href="reference/resize.html"><code>Resize</code><span>Adjust column widths</span></a>
+</section>
+<section class="group" id="field-rules"><h2>Field rules</h2>
+  <a href="reference/type.html"><code>type</code><span>Kind of value</span></a>
+  <a href="reference/required.html"><code>required</code><span>Prevent blanks</span></a>
+  <a href="reference/max-length.html"><code>maxLength</code><span>Limit text length</span></a>
+  <a href="reference/nullable.html"><code>nullable</code><span>Save a blank as NULL</span></a>
+  <a href="reference/choices.html"><code>choices</code><span>List of allowed values</span></a>
+  <a href="reference/default.html"><code>default</code><span>Starting value for Add</span></a>
+</section>
+</div>
+</div>
+<a class="back" href="#reference">↑ Back to the index</a>
+</main>
+</body>
+</html>

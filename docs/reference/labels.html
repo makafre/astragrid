@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>labels · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="labels"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#column-settings">Column settings</a> · <a href="column.html">column()</a></p>
+<h1>labels</h1>
+<p>Replace a stored code or value with a label people recognize. Users can search and sort by the name they see.</p>
+<pre><code>$grid-&gt;column('category', labels: [
+    'Lighting' =&gt; 'Lamps',
+    'Seating' =&gt; 'Chairs',
+    'Storage' =&gt; 'Cabinets and shelves',
+]);</code></pre>
+<figure>
+  <figcaption>Open search and type <strong>Cab</strong> under Category. Both matches have the stored value <strong>Storage</strong>.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<p>Export those matches. The <a href="../samples/products.pdf">PDF</a> and <a href="../samples/products.xlsx" download>Excel workbook</a> both show <strong>Cabinets and shelves</strong>.</p>
+<p>Each key must match the original value exactly. Unlisted values keep their original text. A SQL <code>NULL</code> stays blank.</p>
+<p>For a SQL <code>FLOAT</code> or <code>DOUBLE</code> field, select a stable text code in SQL and apply labels to that alias. AstraGrid rejects labels directly on floating-point results because the browser and MySQL may write the same number differently.</p>
+<p>Your SQL sets the initial order. Clicking the heading sorts by label. JavaScript can still read the original value from <code>row.category</code>.</p>
+<p>Choose either <code>labels</code> or a <a href="formatter.html">formatter</a> for a column. If you set <a href="excel-type.html">excelType</a> for a column with labels, use <code>text</code>.</p>
+<p>On an editable field, labels also supply the <a href="choices.html">dropdown choices</a> unless you specify a separate list.</p>
+<footer><a href="../index.html#column-settings">← Column settings</a><a href="column.html">column()</a><a href="search.html">Search</a><a href="sort.html">Sort</a></footer>
+</article>
+</main>
+</body>
+</html>

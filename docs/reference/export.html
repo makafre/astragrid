@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>export · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="export"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#downloads">Export settings</a> · <a href="column.html">column()</a></p>
+<h1>export</h1>
+<p>Set <code>export: false</code> to show a column on screen and leave it out of both downloads. Here, the grid shows Notes.</p>
+<pre><code>$grid-&gt;column('notes', export: false);</code></pre>
+<p>By default, exports include all visible data columns. Hidden columns stay out of both files.</p>
+<p>The same setting works for an added column, such as a <a href="add-column.html">product link</a>.</p>
+<pre><code>$grid-&gt;hide('id', expose: true);
+$grid-&gt;addColumn('details', formatter: 'productLink', export: false);</code></pre>
+<p>If a formatter sometimes returns text and sometimes a button, the file keeps the text and leaves button cells blank. AstraGrid omits columns made up entirely of controls.</p>
+<p>If one formatted element contains both text and a button, the file keeps the text and omits the button. For example, a cell showing “Invoice 42” beside a View button exports “Invoice 42”.</p>
+<figure>
+  <figcaption>Download either file. It contains Name, Category and Quantity. Notes and Details stay on screen.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<dialog aria-labelledby="product-name">
+  <h2 id="product-name"></h2>
+  <p></p>
+  <form method="dialog"><button class="example-action">Close</button></form>
+</dialog>
+<footer><a href="../index.html#downloads">← Export settings</a><a href="exports.html">exports()</a><a href="add-column.html">addColumn()</a><a href="hide.html">hide()</a></footer>
+</article>
+</main>
+</body>
+</html>

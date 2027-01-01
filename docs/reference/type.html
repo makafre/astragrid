@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>type · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="type"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#field-rules">Field rules</a> · <a href="rules.html">rules</a></p>
+<h1>type</h1>
+<p>AstraGrid normally uses the database column type to check what users enter. Use <code>type</code> to choose a different check.</p>
+<p>Use the <a href="new.html#sample">account_products sample table</a> and the <a href="new.html">query for account 1</a>. Place this call before <code>$grid-&gt;display();</code>.</p>
+<pre><code>$grid-&gt;writeTo('account_products', key: 'id',
+    edit: ['quantity'],
+    rules: ['quantity' =&gt; ['type' =&gt; 'integer']],
+);</code></pre>
+<dl>
+  <div><dt>text</dt><dd>Text, including leading zeros. SQL text fields and saved values with line breaks use a textarea in Add or Edit.</dd></div>
+  <div><dt>integer</dt><dd>Whole numbers such as <code>12</code> or <code>-3</code>.</dd></div>
+  <div><dt>number</dt><dd>Whole or decimal numbers. Use a decimal point, as in <code>3.50</code>.</dd></div>
+  <div><dt>date</dt><dd>A calendar date, saved as <code>YYYY-MM-DD</code>.</dd></div>
+  <div><dt>datetime</dt><dd>Date and time, saved as <code>YYYY-MM-DD HH:MM:SS</code> without a time zone conversion.</dd></div>
+</dl>
+<p>To allow a blank date or number, set <a href="nullable.html">nullable</a> to <code>true</code> and allow SQL <code>NULL</code> in the database column.</p>
+<p>Existing date-times with nonzero fractional seconds use a text field so all digits remain editable. Enter the exact number of fractional digits stored by the column. Values with zero fractional seconds use the date and time picker.</p>
+<figure>
+  <figcaption>Try saving 1.5 as the quantity, then change it to 2.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#field-rules">← Field rules</a><a href="write-to.html">writeTo()</a><a href="rules.html">rules</a><a href="choices.html">choices</a></footer>
+</article>
+</main>
+</body>
+</html>

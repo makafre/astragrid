@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sort · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="sort"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#browsing">Browsing</a></p>
+<h1>Sort</h1>
+<p>Click a heading once for ascending order, twice for descending order and a third time to restore the original order. Each click takes you to page 1 and keeps your searches.</p>
+<figure>
+  <figcaption>Click Quantity twice to see the largest quantities first.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<p>Set the starting order in your SQL query. This example uses the <a href="new.html#sample">account_products</a> table.</p>
+<pre><code>SELECT id, name, category, quantity
+FROM account_products
+WHERE account_id = ?
+ORDER BY name</code></pre>
+<p>AstraGrid uses the row key to break ties. Without <code>ORDER BY</code>, it sorts by that key.</p>
+<p>Columns with <a href="labels.html">labels</a> sort by the text you see. A column with a <a href="formatter.html">JavaScript formatter</a> sorts by the original value. Only columns returned by the query can be sorted.</p>
+<footer><a href="../index.html#browsing">← Browsing</a><a href="search.html">Search</a><a href="new.html">new AstraGrid()</a></footer>
+</article>
+</main>
+</body>
+</html>

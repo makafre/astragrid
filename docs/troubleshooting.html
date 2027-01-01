@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting · AstraGrid</title>
+  <link rel="stylesheet" href="reference.css">
+  <script defer src="demo.js" data-theme="dark"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="reference/install.html">Install</a>
+    <a href="index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article class="troubleshooting">
+<p><a href="index.html#integration">Site integration</a></p>
+<h1>Troubleshooting</h1>
+<p>Open the symptom that matches what you see. If the message ends with a reference in parentheses, search the PHP error log for that reference. Keep <a href="reference/debug.html">debug</a> off in production.</p>
+
+<h2>Loading the grid</h2>
+<details>
+  <summary>Unable to load the grid.</summary>
+  <p>Call <a href="reference/assets.html">AstraGrid::assets()</a> in the page head with the public URL of the AstraGrid folder. In the browser’s Network panel, check for missing or blocked scripts and styles.</p>
+</details>
+<details>
+  <summary>A panel stays empty or says “This grid name is already in use.”</summary>
+  <p>Check that the panel request returned the grid’s HTML. After inserting it, call <a href="reference/init.html">AstraGrid.init(panel)</a>. Give each grid on the page a unique name. Remove the old panel before reusing its grid name.</p>
+</details>
+<details>
+  <summary>Unable to load data.</summary>
+  <p>If the grid never shows any rows, check that <code>config.php</code> returns an open <code>mysqli</code> connection and that you load <code>AstraGrid.php</code> before sending HTML.</p>
+  <p>If the error appears when you sort or search, repeat the action with the Network panel open. You should see JSON in the response. HTML often indicates a PHP warning, a redirect or unexpected output from <code>config.php</code>.</p>
+  <p>For a database error, check the <a href="reference/new.html">query</a>. Supply one value per <code>?</code> in order, give each column a distinct name and choose a unique, non-null row key. Leave the final <code>LIMIT</code> and <code>OFFSET</code> to AstraGrid.</p>
+  <p>If the response contains the expected rows, check the JavaScript callbacks below. After correcting the cause, choose <strong>Retry</strong>.</p>
+  <p>A failed read removes the old rows. Retry requests the same page, search and order. If a save was confirmed before the read failed, Retry reads again without repeating the save.</p>
+  <p>For a field-name error, give every SQL result column a distinct name, including names that differ only by case. A numeric alias such as <code>2026</code> is supported. For labels on a <code>FLOAT</code> or <code>DOUBLE</code> result, select a stable text alias and apply labels to that alias.</p>
+</details>
+<details>
+  <summary>A search or save fails with HTTP 413</summary>
+  <p id="request-size">Check the request to <code>data.php</code> in the browser’s Network panel. AstraGrid rejects requests larger than PHP’s <code>post_max_size</code> before processing any changes. For example, <code>1M</code> allows up to 1,048,576 bytes for the whole request body. A value of <code>0</code> turns off AstraGrid’s size check.</p>
+  <p>Shorten the search or edit. If you need to accept larger requests, check the PHP configuration used by the site and any limits on the web server or proxy.</p>
+</details>
+<details>
+  <summary>Reload the page to try again</summary>
+  <p>A browser module did not load. Check that <code>editor.js</code> and <code>export.js</code> are served from the copied AstraGrid folder. Restore the missing file, then reload the page. Do not discard an unsaved draft in another grid without checking it first.</p>
+  <p>If the notice says to try Export again, check the vendor files in the same folder. AstraGrid starts a fresh file writer on the next attempt; reload the page if the problem persists.</p>
+</details>
+<details>
+  <summary>SQL error · Unknown column in the field list</summary>
+  <p id="sql-error">The <code>alerts</code> grid requests <code>secret_field</code>, but the table has a column named <code>description</code> instead. The site binds the current user’s ID to <code>?</code>.</p>
+  <pre>SELECT id, secret_field FROM ivr_alerts WHERE userid = ?</pre>
+  <p>In <code>config.php</code>, change <a href="reference/debug.html">debug</a> in your existing <a href="reference/configure.html">AstraGrid::configure()</a> call. This example uses French, the default language.</p>
+  <dl>
+    <div><dt>Development</dt><dd>With <code>debug: true</code>, the grid shows the MySQL error directly.
+      <samp>AstraGrid alerts [b61f9a739485] read: Unknown column 'secret_field' in 'field list'</samp></dd></div>
+    <div><dt>Production</dt><dd>With <code>debug: false</code> (the default), the user sees a message and a reference.
+      <samp lang="fr">Impossible de charger les données. (5210de21f707)</samp></dd></div>
+    <div><dt>PHP error log</dt><dd>Search the server’s PHP error log for <code>5210de21f707</code> to find the cause of that production failure.
+      <samp>AstraGrid alerts [5210de21f707] read: Unknown column 'secret_field' in 'field list'</samp></dd></div>
+  </dl>
+  <p>Replace <code>secret_field</code> with <code>description</code> and reload the page to run the corrected query.</p>
+</details>
+<details>
+  <summary>Session expired or access denied</summary>
+  <p>For HTTP 410, reload the page to reopen the grid. If the problem repeats, check that the PHP session cookie covers both the page and the AstraGrid folder.</p>
+  <p>For HTTP 401, sign in again. For HTTP 403, check the permissions your site grants the user. A redirect to a sign-in page can cause a generic load error.</p>
+</details>
+
+<h2>Rows and columns</h2>
+<details>
+  <summary>The grid shows “No results” or misses a search match</summary>
+  <p>Clear the <a href="reference/search.html">column searches</a>, then check the site’s account and date filters. Each search matches the start of a value, and all filled fields must match. For a phone number displayed as (514) 555-0101 by JavaScript, try <code>514</code>. With <a href="reference/labels.html">labels</a>, search the displayed name.</p>
+</details>
+<details>
+  <summary>A formatter or onLoad callback fails</summary>
+  <p>Check that the named function is available on <code>window</code> before the grid loads. In development, enable <a href="reference/debug.html">debug</a> and check the browser console. The debug example lets you simulate a failure and try again.</p>
+  <p>In a <a href="reference/formatter.html">formatter</a>, read values by field name. Hidden values require explicit <a href="reference/expose.html">exposure</a>. In <a href="reference/on-load.html">onLoad()</a>, use <code>grid.root.querySelector()</code> to reach elements inside the grid.</p>
+</details>
+
+<h2>Adding and editing</h2>
+<details>
+  <summary>Add or Edit is missing, or the editor fails to load</summary>
+  <p>Check the <a href="reference/write-to.html">writeTo()</a> field lists. An empty <code>add</code> list hides Add. An empty <code>edit</code> list hides the pencils. If a custom check doesn’t run, make sure <code>config.php</code> loads the named <a href="reference/validate.html">PHP validator</a>.</p>
+  <p>Check the <a href="reference/install.html">requirements for editing</a>. Keep the PHP session open through <code>display()</code> and use a connection with no active transaction.</p>
+</details>
+<details id="unconfirmed">
+  <summary>Save not confirmed. Check the data before trying again.</summary>
+  <p>Leave the draft open. Check the record in a second tab using the same account. The database may have saved it even if the confirmation never arrived. If the change is there, cancel the draft and refresh. Repeating an addition can create a duplicate.</p>
+</details>
+<details id="saved">
+  <summary>Save succeeded, but the row is missing or the refresh failed</summary>
+  <p>If you see <strong>Record added</strong> or <strong>Changes saved</strong> together with <strong>Unable to load data</strong>, the database committed the change. AstraGrid hides the old rows. Choose <strong>Retry</strong> to reload the grid without repeating the save. If the problem persists, look up the error reference in the PHP log.</p>
+  <p>If the grid loaded but the row moved, choose <strong>View record</strong> or <strong>Clear searches and view record</strong> when available. The site’s filters still apply.</p>
+  <p>If saved values appear only after a delay and you use database replicas, check whether your database routes reads to a replica that hasn’t caught up.</p>
+</details>
+
+<h2 id="downloads">PDF and Excel</h2>
+<details>
+  <summary>Export is missing or says “Unable to create the file.”</summary>
+  <p>Enable the formats you need with <a href="reference/exports.html">exports()</a> and check that the grid has matching rows. If the download fails, check the browser console for missing files or blocked scripts.</p>
+  <p>Try exporting a few matches. If only large downloads fail, check the server’s time limits and the browser’s available memory. The file includes all matches across all pages.</p>
+</details>
+<details>
+  <summary>Some characters cannot be displayed in the PDF.</summary>
+  <p>Choose Excel to keep the original Unicode text. The built-in PDF font supports a limited character set. Check both the headings and the matching rows for unsupported characters.</p>
+</details>
+<details>
+  <summary>A column or part of a formatted value is missing from the file</summary>
+  <p>Check the column’s <a href="reference/export.html">export setting</a>. Hidden fields and action buttons stay out of the file. If a formatter needs another field, include it in <a href="reference/inputs.html">inputs</a> and check that the user may receive that value.</p>
+</details>
+<footer><a href="index.html#integration">← Site integration</a><a href="reference/install.html">Installation</a><a href="reference/debug.html">Simulate a load error</a></footer>
+</article>
+</main>
+</body>
+</html>

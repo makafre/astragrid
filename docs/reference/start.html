@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your first grid · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="start"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#reference">Examples</a> · Getting started</p>
+<h1>Create your first grid</h1>
+<p>Build a read-only grid from a MySQL table with four products. The product ID identifies each row. Anyone who can open the page can browse the names, categories and quantities.</p>
+<figure>
+  <figcaption>Select <strong>Search columns</strong> (the magnifying glass) and type <strong>Sto</strong> under Category. You should see Filing cabinet and Wall shelf.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<h2 id="setup">Create the sample table</h2>
+<p><a href="install.html">Install AstraGrid</a> and connect it to an empty test database. Run this SQL once.</p>
+<pre><code>CREATE TABLE products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(60) NOT NULL,
+    category VARCHAR(40) NOT NULL,
+    quantity INT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO products (name, category, quantity) VALUES
+    ('Desk lamp', 'Lighting', 12),
+    ('Filing cabinet', 'Storage', 5),
+    ('Office chair', 'Seating', 14),
+    ('Wall shelf', 'Storage', 8);</code></pre>
+<h2>Display the products</h2>
+<p>Save this file as <code>products.php</code> beside the <code>assets</code> folder. Load <code>AstraGrid.php</code> before sending any HTML. Call <code>display()</code> where you want the grid to appear.</p>
+<pre><code>&lt;?php
+require_once __DIR__ . '/assets/astragrid/AstraGrid.php';
+
+$sql = 'SELECT id, name, category, quantity FROM products ORDER BY name';
+$grid = new AstraGrid($sql, 'id', 'products');
+$grid-&gt;hide('id');
+?&gt;
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Products&lt;/title&gt;
+    &lt;?php AstraGrid::assets('/assets/astragrid'); ?&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;?php $grid-&gt;display(); ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Open <code>products.php</code> through your PHP web server. You should see the same four rows as in the sample above. Select Quantity twice to sort from highest to lowest.</p>
+<h2>What happens when you sort?</h2>
+<p>The first rows arrive with the page. When you sort, search or change pages, AstraGrid updates the grid in the background without reloading the page. See <a href="loading.html">How grid requests work</a>.</p>
+<h2>Next steps</h2>
+<p><a href="inventory.html">Add and edit data inline</a> shows how to use <a href="write-to.html">writeTo()</a> to choose which fields users can change.</p>
+<p><a href="sales.html">Build a report with calculated columns</a> shows how to join tables, calculate totals and format exports.</p>
+<footer><a href="../index.html#reference">← Examples</a><a href="new.html">new AstraGrid()</a><a href="assets.html">AstraGrid::assets()</a><a href="column.html">column()</a><a href="layout.html">layout()</a></footer>
+</article>
+</main>
+</body>
+</html>

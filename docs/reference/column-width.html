@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Column width · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="column-width"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#column-settings">Column settings</a> · <a href="column.html">column()</a></p>
+<h1>width</h1>
+<p>Give one column extra room and let the others share the remaining space. The final width depends on available space and minimum column widths.</p>
+<pre><code>$grid-&gt;column('name', width: 320);</code></pre>
+<dl>
+  <div><dt>Default</dt><dd>Visible columns share the width equally.</dd></div>
+  <div><dt>Values</dt><dd>A positive whole number of pixels, or <code>null</code> for automatic sizing.</dd></div>
+</dl>
+<p>If you set a width for every column, AstraGrid scales them proportionally to fit. Users can <a href="resize.html">drag a divider</a> to resize columns or scroll sideways when the grid is too narrow.</p>
+<figure>
+  <figcaption>The Name column gets 320 pixels. The other two share the rest.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#column-settings">← Column settings</a><a href="column.html">column()</a><a href="width.html">Overall width</a></footer>
+</article>
+</main>
+</body>
+</html>

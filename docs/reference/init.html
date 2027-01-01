@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstraGrid.init() · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="init"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#javascript">JavaScript</a></p>
+<h1>AstraGrid.init()</h1>
+<p>Call <code>AstraGrid.init()</code> after inserting a grid into an existing page. This example loads a products panel when the user selects <strong>Load products</strong>.</p>
+<p>Load <a href="assets.html">AstraGrid’s scripts and styles</a> in the page head. Put the button and panel in the page body.</p>
+<pre><code>&lt;button type="button" onclick="loadProducts()"&gt;Load products&lt;/button&gt;
+&lt;div id="products-panel"&gt;&lt;/div&gt;</code></pre>
+<p>Add this function to a script on the same page. Only insert HTML from a source you trust.</p>
+<pre><code>async function loadProducts() {
+    const panel = document.getElementById('products-panel');
+    const response = await fetch('/products-panel.php', {redirect: 'error'});
+    if (!response.ok) {
+        panel.textContent = response.status === 401
+            ? 'Please sign in again.' : 'Could not load products.';
+        return;
+    }
+    panel.innerHTML = await response.text();
+    return AstraGrid.init(panel);
+}</code></pre>
+<dl>
+  <div><dt>container<small>Default is document</small></dt><dd>The element where you inserted the grid. Omit it to check the whole page.</dd></div>
+  <div><dt>Returns</dt><dd>A promise that resolves to an array with one result per new grid. <code>true</code> means the grid loaded and <code>false</code> means it failed. If there are no new grids, the result is <code>[]</code>.</dd></div>
+</dl>
+<p>Calling <code>init()</code> again skips grids that are already running. Replacing the panel discards unsaved edits. To update the rows in place, use <a href="refresh.html">AstraGrid.refresh()</a>.</p>
+<p>If you remove a grid element and later insert that same element again, call <code>AstraGrid.init()</code> after reinserting it. AstraGrid loads fresh rows and resets the grid controls. An expired session still requires a new page or panel response.</p>
+<figure>
+  <figcaption>Choose <strong>Load products</strong>, then sort a column. Load the panel again to see the original order.</figcaption>
+  <button type="button" class="example-action" id="load-products">Load products</button>
+  <template><php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid></template>
+  <div id="products-panel"></div>
+</figure>
+<h2>products-panel.php</h2>
+<p>Save this file beside the <code>assets</code> folder. It uses the <a href="start.html#setup">sample products table</a> and returns only the grid.</p>
+<pre><code>&lt;?php
+require_once __DIR__ . '/assets/astragrid/AstraGrid.php';
+
+$sql = 'SELECT id, name, category, quantity FROM products ORDER BY name';
+$grid = new AstraGrid($sql, 'id', 'products');
+$grid-&gt;hide('id');
+$grid-&gt;display();</code></pre>
+<p>If a static HTML page loads several panels, wait for the first panel to load before requesting the others. This lets them share the same PHP session.</p>
+<footer><a href="../index.html#javascript">← JavaScript</a><a href="assets.html">AstraGrid::assets()</a><a href="display.html">display()</a><a href="refresh.html">AstraGrid.refresh()</a></footer>
+</article>
+</main>
+</body>
+</html>

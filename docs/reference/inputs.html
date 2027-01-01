@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>inputs · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="inputs"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#downloads">Export settings</a> · <a href="exports.html">exports()</a></p>
+<h1>inputs</h1>
+<p>Use <code>inputs</code> when an export formatter needs a field that has no column in the file.</p>
+<p>In the <a href="start.html">products example</a>, one row contains <code>Desk lamp</code> and <code>Lighting</code>. The formatter below combines them into one cell, <strong>Desk lamp (Lighting)</strong>.</p>
+<pre><code>$grid-&gt;hide('category', expose: true);
+$grid-&gt;column('name', formatter: 'productName');
+$grid-&gt;exports('pdf', 'xlsx', inputs: ['category']);</code></pre>
+<dl>
+  <div><dt>On screen</dt><dd><a href="expose.html">expose: true</a> lets the formatter read <code>row.category</code> while the Category column stays hidden.</dd></div>
+  <div><dt>PDF and Excel</dt><dd>By default, the formatter receives only the exported fields. Add <code>inputs: ['category']</code> to give it the category too.</dd></div>
+</dl>
+<p>Define the function before the grid loads. Here, <code>value</code> is the product name.</p>
+<pre><code>function productName(value, row) {
+    if (!row.category) return value;
+    return value + ' (' + row.category + ')';
+}</code></pre>
+<p>If you omit <code>inputs</code>, the grid still shows <strong>Desk lamp (Lighting)</strong>. The files show only <strong>Desk lamp</strong> because the formatter receives no category.</p>
+<figure>
+  <figcaption>With <code>inputs</code>, the grid, <a href="../samples/inputs.pdf">PDF</a> and <a href="../samples/inputs.xlsx" download>Excel workbook</a> show the same two columns.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<p>Use the field name or SQL alias. Each extra value goes to the browser for every matching row, so include only data the user may see.</p>
+<footer><a href="../index.html#downloads">← Export settings</a><a href="exports.html">exports()</a><a href="formatter.html">formatter</a></footer>
+</article>
+</main>
+</body>
+</html>

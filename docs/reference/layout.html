@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>layout() · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="layout"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#php">PHP</a></p>
+<h1>layout()</h1>
+<p>Set the page size and appearance of one grid. This example shows up to eight rows per page, with a minimum row height of 36 pixels and 10 pixels of padding on each side of the cell contents.</p>
+<pre><code>$grid-&gt;layout(pageSize: 8, rowHeight: 36, padding: 10);</code></pre>
+<figure>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<h2>Layout settings</h2>
+<p>Pass settings by name. Omitted settings keep their current values. The list shows the library defaults, which you can change for all grids with <a href="configure.html">AstraGrid::configure()</a>.</p>
+<dl class="settings">
+  <div><dt><a href="page-size.html">pageSize</a><small>12 rows</small></dt><dd>Rows per page. Use <code>0</code> to show all matches.</dd></div>
+  <div><dt><a href="width.html">width</a><small>Container width</small></dt><dd>Maximum grid width in pixels.</dd></div>
+  <div><dt><a href="row-height.html">rowHeight</a><small>27 pixels</small></dt><dd>Minimum height of each data row.</dd></div>
+  <div><dt><a href="header-height.html">headerHeight</a><small>33 pixels</small></dt><dd>Minimum height of the column headings.</dd></div>
+  <div><dt><a href="toolbar-height.html">toolbarHeight</a><small>44 pixels</small></dt><dd>Minimum height of the toolbar.</dd></div>
+  <div><dt><a href="search-height.html">searchHeight</a><small>34 pixels</small></dt><dd>Minimum height of the search row.</dd></div>
+  <div><dt><a href="font-size.html">fontSize</a><small>13 pixels</small></dt><dd>Text size for cells and headings.</dd></div>
+  <div><dt><a href="header-font-size.html">headerFontSize</a><small>Same as fontSize</small></dt><dd>Text size for column headings only.</dd></div>
+  <div><dt><a href="line-height.html">lineHeight</a><small>1.3</small></dt><dd>Line height as a multiple of the font size. Use a number from 1 to 3.</dd></div>
+  <div><dt><a href="padding.html">padding</a><small>7 pixels</small></dt><dd>Space to the left and right of cell contents. Use <code>0</code> to remove it.</dd></div>
+  <div><dt><a href="icon-size.html">iconSize</a><small>16 pixels</small></dt><dd>Size of the icons in the grid.</dd></div>
+  <div><dt><a href="striped.html">striped</a><small>true</small></dt><dd>Set to <code>false</code> to turn off alternating row colors.</dd></div>
+</dl>
+<footer><a href="../index.html#php">← PHP</a><a href="configure.html">AstraGrid::configure()</a><a href="width.html">width</a><a href="page-size.html">pageSize</a><a href="row-height.html">rowHeight</a></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>before · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="before"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#column-settings">Column settings</a> · <a href="add-column.html">addColumn()</a></p>
+<h1>before</h1>
+<p>Place the Details column immediately before Category. Use the name or alias of a visible query field, even if you changed its heading.</p>
+<pre><code>$grid-&gt;hide('id', expose: true);
+$grid-&gt;addColumn('details', formatter: 'productLink', before: 'category');</code></pre>
+<p>The <a href="add-column.html"><code>productLink</code> formatter</a> creates the View link in each row.</p>
+<p>Use either <code>before</code> or <a href="after.html">after</a>. If you omit both, the new column goes last.</p>
+<figure>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<dialog aria-labelledby="product-name">
+  <h2 id="product-name"></h2>
+  <p></p>
+  <form method="dialog"><button class="example-action">Close</button></form>
+</dialog>
+<footer><a href="../index.html#column-settings">← Column settings</a><a href="add-column.html">addColumn()</a><a href="after.html">after</a></footer>
+</article>
+</main>
+</body>
+</html>

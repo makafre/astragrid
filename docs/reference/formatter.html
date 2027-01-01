@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>formatter · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="formatter"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#column-settings">Column settings</a></p>
+<h1>formatter</h1>
+<p>Display a value in a different format without changing what MySQL stores. This example displays a quantity of <code>12</code> as <strong>12 units</strong>.</p>
+<pre><code>$grid-&gt;column('quantity', formatter: 'formatQuantity');</code></pre>
+<p>Pass the function name to PHP. Define the JavaScript function before the grid loads. If it lives in a module, assign it to <code>window.formatQuantity</code>.</p>
+<pre><code>function formatQuantity(value, row, grid) {
+    return value == null ? '' : value + ' units';
+}</code></pre>
+<figure>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<dl>
+  <div><dt>value</dt><dd>Original query value. An added column receives <code>null</code>.</dd></div>
+  <div><dt>row</dt><dd>The original values for this row, including hidden fields you <a href="expose.html">expose</a> to JavaScript.</dd></div>
+  <div><dt>grid</dt><dd>The current grid. See <a href="on-load.html">onLoad()</a> for <code>grid.name</code>, <code>grid.root</code> and <code>grid.refresh()</code>.</dd></div>
+</dl>
+<p>Return text, a number or a new HTML element such as a button. Strings appear as plain text. Return <code>null</code> or an empty string for a blank cell.</p>
+<p>Search and sorting use the original quantity. Try typing <code>12</code> under Quantity. To let users search the displayed text, use <a href="labels.html">labels</a> instead of a formatter on that column.</p>
+<p>The formatter also runs for each exported row. If it returns <code>undefined</code>, the download fails. Use <a href="inputs.html">inputs</a> if the formatter needs fields the file omits.</p>
+<footer><a href="../index.html#column-settings">← Column settings</a><a href="column.html">column()</a><a href="add-column.html">addColumn()</a><a href="on-load.html">onLoad()</a></footer>
+</article>
+</main>
+</body>
+</html>

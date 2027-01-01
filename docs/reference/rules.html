@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rules · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="rules"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#add-and-edit">Add and Edit</a> · <a href="write-to.html">writeTo()</a></p>
+<h1>rules</h1>
+<p>Set rules for each field users can change. Here, every product needs a name, but the quantity can be unknown. Clearing it saves SQL <code>NULL</code>.</p>
+<p>Use the <a href="new.html#sample">account_products sample table</a> and the <a href="new.html">query for account 1</a>. Place this call before <code>$grid-&gt;display();</code>.</p>
+<pre><code>$grid-&gt;writeTo('account_products', key: 'id',
+    edit: ['name', 'quantity'],
+    rules: [
+        'name' =&gt; ['required' =&gt; true, 'maxLength' =&gt; 40],
+        'quantity' =&gt; ['type' =&gt; 'integer', 'nullable' =&gt; true],
+    ],
+);</code></pre>
+<p>Use the field names or aliases from your query. Each field with a rule must appear in <a href="add.html">add</a>, <a href="edit.html">edit</a> or both.</p>
+<p>The browser catches common mistakes as users save. PHP checks the values again. Use <a href="validate.html">validate</a> to add your own checks.</p>
+<figure>
+  <figcaption>Try saving an empty name and a quantity of 1.5. Correct the name, clear the quantity and save again.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<h2>Field settings</h2>
+<dl class="settings">
+  <div><dt><a href="type.html">type</a></dt><dd>Use the database type or choose <code>text</code>, <code>integer</code>, <code>number</code>, <code>date</code> or <code>datetime</code>.</dd></div>
+  <div><dt><a href="required.html">required</a></dt><dd>Set to <code>true</code> to reject blanks. Defaults to <code>false</code>.</dd></div>
+  <div><dt><a href="max-length.html">maxLength</a></dt><dd>Limit the number of characters. Use a positive whole number.</dd></div>
+  <div><dt><a href="nullable.html">nullable</a></dt><dd>Set to <code>true</code> to save blanks as SQL <code>NULL</code>. Defaults to <code>false</code>.</dd></div>
+  <div><dt><a href="choices.html">choices</a></dt><dd>Map stored values to dropdown options. Defaults to the column’s <a href="labels.html">labels</a>.</dd></div>
+  <div><dt><a href="default.html">default</a></dt><dd>Initial value for a new row. Fields start blank unless you set a default.</dd></div>
+</dl>
+<footer><a href="../index.html#add-and-edit">← Add and Edit</a><a href="type.html">type</a><a href="required.html">required</a><a href="max-length.html">maxLength</a><a href="nullable.html">nullable</a><a href="choices.html">choices</a><a href="default.html">default</a></footer>
+</article>
+</main>
+</body>
+</html>

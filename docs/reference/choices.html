@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>choices · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="choices"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#field-rules">Field rules</a> · <a href="rules.html">rules</a></p>
+<h1>choices</h1>
+<p>Show a dropdown list when a user edits a field. The keys are the values you store. The labels are what the user sees in the list.</p>
+<p>Use the <a href="new.html#sample">account_products sample table</a> and the <a href="new.html">query for account 1</a>. Place this call before <code>$grid-&gt;display();</code>.</p>
+<pre><code>$grid-&gt;writeTo('account_products', key: 'id',
+    edit: ['category'],
+    rules: ['category' =&gt; ['choices' =&gt; [
+        'Lighting' =&gt; 'Lamps',
+        'Seating' =&gt; 'Chairs',
+        'Storage' =&gt; 'Cabinets and shelves',
+    ]]],
+);</code></pre>
+<p>To use the same wording in the dropdown, cells and exports, set <a href="labels.html">labels</a> on the column and omit <code>choices</code>. See the Category dropdown in <a href="inventory.html">Add and edit data inline</a>.</p>
+<p>Set <a href="required.html">required</a> to <code>true</code> to require a choice. To allow a blank number or date, also see <a href="nullable.html">nullable</a>.</p>
+<p>If a saved record has a code that is no longer in the list, Edit shows it as the current value. You can leave it unchanged or select a listed replacement. Add offers only the current choices.</p>
+<figure>
+  <figcaption>Edit the first row and choose <strong>Chairs</strong>. After you save, the cell shows the stored value, <strong>Seating</strong>.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#field-rules">← Field rules</a><a href="write-to.html">writeTo()</a><a href="rules.html">rules</a><a href="default.html">default</a></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build a report with calculated columns · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="sales"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#reference">Examples</a></p>
+<h1>Build a report with calculated columns</h1>
+<p>You can combine data from multiple tables, group records and display calculated values in an AstraGrid report.</p>
+<p>In this example, you'll build a monthly sales report that compares the number of units sold in November with the quantity currently in stock. A calculated column shows how many additional units the shop should order to meet the same demand in December.</p>
+<figure>
+  <figcaption>Sort by Units sold or search for Desk under Product. Clear the search and export all four rows.<span class="swipe"> Swipe left to see Sales.</span></figcaption>
+  <php-grid data-name="sales" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<p>The shop sold 10 lamps at $25 and 8 at $22.50. The query joins each sale to its product, then groups the sales by product ID so the two amounts appear on one line as <strong>$430.00</strong>.</p>
+<h2>Run it on your site</h2>
+<p><a href="install.html">Install AstraGrid</a> and connect it to an empty test database. Run the SQL below once, then save <code>sales.php</code> beside the <code>assets</code> folder.</p>
+<details>
+  <summary>Sample MySQL tables and rows</summary>
+  <p>The preview shows account 1. The December sale and the other account’s coffee table stay out of the report.</p>
+  <pre><code>CREATE TABLE sample_products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    account_id INT NOT NULL,
+    name VARCHAR(60) NOT NULL,
+    category VARCHAR(40) NOT NULL,
+    quantity INT NOT NULL,
+    INDEX (account_id)
+);
+
+CREATE TABLE sample_sales (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL,
+    sold_on DATE NOT NULL,
+    units INT NOT NULL,
+    unit_price DECIMAL(10, 2) NOT NULL,
+    INDEX (product_id, sold_on)
+);
+
+INSERT INTO sample_products (id, account_id, name, category, quantity)
+VALUES (1, 1, 'Desk lamp', 'Lighting', 12),
+       (2, 1, 'Filing cabinet', 'Storage', 5),
+       (3, 1, 'Office chair', 'Seating', 14),
+       (4, 1, 'Wall shelf', 'Storage', 8),
+       (5, 2, 'Coffee table', 'Tables', 9);
+
+INSERT INTO sample_sales (product_id, sold_on, units, unit_price)
+VALUES (1, '2026-11-01', 10, 25.00),
+       (1, '2026-11-20',  8, 22.50),
+       (2, '2026-11-12',  3, 90.00),
+       (3, '2026-11-25',  6, 99.95),
+       (4, '2026-11-30', 10, 19.50),
+       (1, '2026-12-01',  5, 25.00),
+       (5, '2026-11-15',  4, 70.00);</code></pre>
+</details>
+<h2>sales.php</h2>
+<pre><code>&lt;?php
+$accountId = 1;
+
+require_once __DIR__ . '/assets/astragrid/AstraGrid.php';
+
+AstraGrid::configure(theme: 'dark', language: 'en');
+
+$sql = 'SELECT p.id, p.name, p.category, p.quantity,
+               SUM(s.units) AS sold,
+               SUM(s.units * s.unit_price) AS revenue
+        FROM sample_products p
+        JOIN sample_sales s ON s.product_id = p.id
+        WHERE p.account_id = ?
+          AND s.sold_on &gt;= ? AND s.sold_on &lt; ?
+        GROUP BY p.id, p.name, p.category, p.quantity
+        ORDER BY revenue DESC, p.name';
+
+$grid = new AstraGrid($sql, 'id', 'sales',
+    [$accountId, '2026-11-01', '2026-12-01']);
+$grid-&gt;layout(pageSize: 3, rowHeight: 32);
+$grid-&gt;hide('id');
+$grid-&gt;hide('category', expose: true);
+
+$grid-&gt;column('name', title: 'Product', align: 'left',
+    formatter: 'productName');
+$grid-&gt;column('quantity', title: 'In stock', width: 90, align: 'right');
+$grid-&gt;column('sold', title: 'Units sold', width: 100, align: 'right');
+$grid-&gt;column('revenue', title: 'Sales', width: 120, align: 'right',
+    formatter: 'dollars', excelType: 'number', excelFormat: '"$"#,##0.00');
+$grid-&gt;addColumn('to_order', formatter: 'toOrder', after: 'sold',
+    title: 'To order', width: 90, align: 'right', excelType: 'number');
+$grid-&gt;exports('pdf', 'xlsx', inputs: ['category']);
+
+?&gt;
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;November sales&lt;/title&gt;
+    &lt;?php AstraGrid::assets('/assets/astragrid'); ?&gt;
+    &lt;script&gt;
+    function productName(value, row) {
+        return row.category ? value + ' (' + row.category + ')' : value;
+    }
+
+    function dollars(value) {
+        return '$' + Number(value).toFixed(2);
+    }
+
+    function toOrder(value, row) {
+        return Math.max(0, row.sold - row.quantity);
+    }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;November sales&lt;/h1&gt;
+    &lt;?php $grid-&gt;display(); ?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<h2>How the columns work</h2>
+<dl>
+  <div><dt>Product</dt><dd>The <a href="formatter.html">formatter</a> combines the name and hidden category. The <a href="inputs.html">inputs</a> setting supplies the category for both exports. Search uses the original product name.</dd></div>
+  <div><dt>Units sold</dt><dd>MySQL adds up the units for each product. You can search and sort the result. Grouped rows are read-only.</dd></div>
+  <div><dt>To order</dt><dd><a href="add-column.html">addColumn()</a> puts this calculation after Units sold. If there’s enough stock, it returns zero. Move the calculation into SQL if users need to search or sort by it.</dd></div>
+  <div><dt>Sales</dt><dd>The grid and PDF use <code>dollars()</code>. Excel gets a <a href="excel-type.html">number</a> with a <a href="excel-format.html">currency format</a>, so you can sum the column.</dd></div>
+</dl>
+<footer><a href="../index.html#reference">← Examples</a><a href="start.html">Create your first grid</a><a href="inventory.html">Add and edit data inline</a><a href="column.html">column()</a><a href="exports.html">exports()</a></footer>
+</article>
+</main>
+</body>
+</html>

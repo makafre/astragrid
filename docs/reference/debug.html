@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>debug · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="debug"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#site-settings">Site settings</a> · <a href="configure.html">AstraGrid::configure()</a></p>
+<h1>debug</h1>
+<p>To see PHP and MySQL error details during development, set <code>debug: true</code> in <a href="install.html">config.php</a>. Keep your theme and language settings in the same call.</p>
+<pre><code>AstraGrid::configure(theme: 'dark', debug: true);</code></pre>
+<dl>
+  <div><dt>Default</dt><dd><code>false</code></dd></div>
+  <div><dt>Values</dt><dd><code>true</code> or <code>false</code></dd></div>
+</dl>
+<p>Leave <code>debug</code> off in production. Use the reference in the grid’s error message to find the details in the PHP error log. See <a href="../troubleshooting.html#sql-error">an invalid SQL column in both modes</a>.</p>
+<p>For errors in a JavaScript formatter or <a href="on-load.html">onLoad()</a> function, check the browser console.</p>
+<figure>
+  <figcaption>This offline demo simulates a JavaScript callback failure. Choose <strong>Simulate a load error</strong> and look in the console. Choose <strong>Réessayer</strong> to try again. This example uses the default language, French.</figcaption>
+  <button type="button" class="example-action" id="fail-load">Simulate a load error</button>
+  <php-grid data-name="products" lang="fr">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#site-settings">← Site settings</a><a href="configure.html">AstraGrid::configure()</a><a href="../troubleshooting.html">Troubleshooting</a></footer>
+</article>
+</main>
+</body>
+</html>

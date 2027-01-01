@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>expose · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="expose"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#column-settings">Column settings</a> · <a href="hide.html">hide()</a></p>
+<h1>expose</h1>
+<p>Set <code>expose: true</code> when a JavaScript formatter needs a value from a hidden column. For example, a link to a product needs its ID.</p>
+<pre><code>$grid-&gt;hide('id', expose: true);</code></pre>
+<dl>
+  <div><dt>Default</dt><dd><code>false</code> keeps the value on the server.</dd></div>
+  <div><dt>When enabled</dt><dd><code>true</code> includes the value in the data sent to the browser. The column stays hidden.</dd></div>
+</dl>
+<p>The <a href="add-column.html">product link example</a> uses <code>row.id</code> to build the address for each product.</p>
+<p>Anyone who can view the page can inspect values sent to the browser. Keep private fields on the server.</p>
+<figure>
+    <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#column-settings">← Column settings</a><a href="hide.html">hide()</a></footer>
+</article>
+</main>
+</body>
+</html>

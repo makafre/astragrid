@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>maxLength · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="max-length"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#field-rules">Field rules</a> · <a href="rules.html">rules</a></p>
+<h1>maxLength</h1>
+<p>Limit how many characters a user can enter. Use a positive whole number that fits the database column. By default, AstraGrid sets no character limit.</p>
+<p>Use the <a href="new.html#sample">account_products sample table</a> and the <a href="new.html">query for account 1</a>. Place this call before <code>$grid-&gt;display();</code>.</p>
+<pre><code>$grid-&gt;writeTo('account_products', key: 'id',
+    edit: ['name'],
+    rules: ['name' =&gt; ['maxLength' =&gt; 40]],
+);</code></pre>
+<p>This example allows 40 characters. The letter <code>é</code> counts as one. If the name is too long, the editor keeps the full text so the user can shorten it.</p>
+<figure>
+  <figcaption>Try saving a product name with 41 characters.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#field-rules">← Field rules</a><a href="write-to.html">writeTo()</a><a href="rules.html">rules</a><a href="required.html">required</a></footer>
+</article>
+</main>
+</body>
+</html>

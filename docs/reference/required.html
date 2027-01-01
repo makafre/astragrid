@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>required · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="required"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#field-rules">Field rules</a> · <a href="rules.html">rules</a></p>
+<h1>required</h1>
+<p>Set <code>required</code> to <code>true</code> if a field must have a value. A field containing only whitespace, including nonbreaking spaces, counts as empty. The default is <code>false</code>.</p>
+<p>Use the <a href="new.html#sample">account_products sample table</a> and the <a href="new.html">query for account 1</a>. Place this call before <code>$grid-&gt;display();</code>.</p>
+<pre><code>$grid-&gt;writeTo('account_products', key: 'id',
+    add: ['name', 'category', 'quantity'],
+    edit: ['name', 'quantity'],
+    addValues: ['account_id' =&gt; $accountId],
+    rules: [
+        'name' =&gt; ['required' =&gt; true, 'maxLength' =&gt; 40],
+        'quantity' =&gt; ['required' =&gt; true],
+    ],
+);</code></pre>
+<figure>
+  <figcaption>Choose <strong>Add</strong> and save the empty row. Enter a name and quantity, then save again.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#field-rules">← Field rules</a><a href="write-to.html">writeTo()</a><a href="rules.html">rules</a><a href="nullable.html">nullable</a></footer>
+</article>
+</main>
+</body>
+</html>

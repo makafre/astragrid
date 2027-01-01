@@ -1,0 +1,15 @@
+.grid {
+  color-scheme: light;
+  --grid-surface: #fafdff;
+  --grid-ink: #173651;
+  --grid-muted: #486884;
+  --grid-accent: #095eb2;
+  --grid-border: #e1edf7;
+  --grid-edge: #accae4;
+  --grid-divider: #a3bcd3;
+  --grid-heading: linear-gradient(#e4f2ff, #c3ddf4);
+  --grid-button: linear-gradient(white, #eef6fc);
+  --grid-shadow-soft: #1736510d;
+  --grid-shadow-strong: #1736511c;
+  --grid-shadow-menu: #17365129;
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>excelType · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="excel-type"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#downloads">Export settings</a> · <a href="column.html">column()</a></p>
+<h1>excelType</h1>
+<p>Date-times with fractional seconds are written as exact text in Excel, including when <code>excelType</code> is <code>date</code>. Whole-second dates and times remain Excel date cells.</p>
+<p>If your query returns a reference like <code>000026</code>, keep all six digits by exporting it as text. This also works for phone numbers.</p>
+<pre><code>$grid-&gt;column('reference', excelType: 'text');</code></pre>
+<dl>
+  <div><dt>text</dt><dd>Preserves the displayed string. The row key, labels and custom text use this by default.</dd></div>
+  <div><dt>number</dt><dd>Lets Excel calculate with quantities or prices.</dd></div>
+  <div><dt>date</dt><dd>Lets Excel sort and format dates. Use a SQL date or datetime value.</dd></div>
+</dl>
+<p>AstraGrid recognizes SQL numbers and dates automatically. If your JavaScript formatter adds a currency sign or changes a date, set <code>excelType</code> to <code>number</code> or <code>date</code> to keep the original value in Excel. Use <a href="excel-format.html">excelFormat</a> to control how it looks.</p>
+<p>For an added column, return a number or an ISO date from the formatter. AstraGrid saves numbers with more than 15 digits after leading zeros as text to avoid losing digits.</p>
+<figure>
+  <figcaption>Download the Excel file and check the leading zeros in Reference.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#downloads">← Export settings</a><a href="exports.html">exports()</a><a href="formatter.html">formatter</a></footer>
+</article>
+</main>
+</body>
+</html>

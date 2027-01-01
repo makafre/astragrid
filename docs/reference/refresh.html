@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstraGrid.refresh() · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="refresh"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#javascript">JavaScript</a></p>
+<h1>AstraGrid.refresh()</h1>
+<p>Call <code>AstraGrid.refresh()</code> to show changes made elsewhere on the page. For example, refresh the products grid after a stock delivery form saves.</p>
+<pre><code>const updated = await AstraGrid.refresh('products');</code></pre>
+<dl>
+  <div><dt>name<small>string</small></dt><dd>The name passed to <code>new AstraGrid()</code> in PHP.</dd></div>
+  <div><dt>Returns</dt><dd>A promise that resolves to <code>true</code> when the rows appear. It resolves to <code>false</code> if the grid is unavailable, a request fails or someone is editing a row.</dd></div>
+</dl>
+<p>Use <code>await</code> inside an async function. Refresh keeps the current search, sort order, column widths and page. If the page no longer exists, the grid shows the last available page.</p>
+<p>A refresh leaves unsaved edits intact. When users <a href="write-to.html">add or edit a row</a>, AstraGrid refreshes that grid automatically after saving.</p>
+<p>The toolbar’s Refresh button does the same thing as <code>AstraGrid.refresh()</code>.</p>
+<p>When a read fails, the grid removes stale rows and offers <strong>Retry</strong> for the failed page and searches. If a browser component cannot load, reload the page instead. A save confirmation remains visible if only its following refresh fails.</p>
+<figure>
+  <figcaption>Each delivery adds one to the Desk lamp quantity. Try it after sorting the grid.</figcaption>
+  <button type="button" class="example-action" id="receive-stock">Receive one desk lamp</button>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#javascript">← JavaScript</a><a href="new.html">new AstraGrid()</a><a href="init.html">AstraGrid.init()</a></footer>
+</article>
+</main>
+</body>
+</html>

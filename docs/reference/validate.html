@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>validate · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="validate"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#add-and-edit">Add and Edit</a> · <a href="write-to.html">writeTo()</a></p>
+<h1>validate</h1>
+<p>Use a PHP function for checks that go beyond the <a href="rules.html">field rules</a>. For example, an integer can be negative, but a stock quantity must be zero or more.</p>
+<p>Define this PHP function once in <code>assets/astragrid/config.php</code> before the line that returns the connection. You can also load it from a separate file with <code>require_once</code>.</p>
+<pre><code>function validateStock(array $values, string $mode): array
+{
+    if (isset($values['quantity']) &amp;&amp; $values['quantity'] &lt; 0) {
+        return ['quantity' =&gt; 'Enter zero or more.'];
+    }
+    return [];
+}</code></pre>
+<p>Pass the function name to <code>writeTo()</code> using <code>validate</code>.</p>
+<p>Use the <a href="new.html#sample">account_products sample table</a> and the <a href="new.html">query for account 1</a>. Place this call before <code>$grid-&gt;display();</code>.</p>
+<pre><code>$grid-&gt;writeTo('account_products', key: 'id',
+    edit: ['quantity'],
+    validate: 'validateStock',
+);</code></pre>
+<p>AstraGrid calls this function after the field rules pass. When <code>$mode</code> is <code>'add'</code>, <code>$values</code> contains all the input fields. For <code>'edit'</code>, it contains only the fields that changed. Values are strings, or <code>null</code> for blanks in nullable fields.</p>
+<p>Return an empty array to accept the row. To reject a value, use the field name as the key and a plain-text message as the value. The message appears below the field.</p>
+<figure>
+  <figcaption>Try saving a negative quantity, then correct it. This offline demo shows the same message as the PHP function.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#add-and-edit">← Add and Edit</a><a href="write-to.html">writeTo()</a><a href="rules.html">rules</a><a href="nullable.html">nullable</a></footer>
+</article>
+</main>
+</body>
+</html>

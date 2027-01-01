@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>excelFormat · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="excel-format"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#downloads">Export settings</a> · <a href="column.html">column()</a></p>
+<h1>excelFormat</h1>
+<p>Apply an Excel number or date format so people can still add up prices and sort by date.</p>
+<pre><code>$grid-&gt;column('price', excelType: 'number', excelFormat: '"$"#,##0.00');
+$grid-&gt;column('ordered_on', excelType: 'date', excelFormat: 'yyyy-mm-dd');</code></pre>
+<p>Here, Excel displays <code>12.5</code> as <strong>$12.50</strong>. The date remains a date. Separators can vary with the reader’s regional settings.</p>
+<p>To format the same value on screen and in the PDF, use a <a href="formatter.html">JavaScript formatter</a>. See <a href="sales.html">Build a report with calculated columns</a> for an example that uses both settings.</p>
+<figure>
+  <figcaption>Download the Excel file to see the price and date formats.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#downloads">← Export settings</a><a href="exports.html">exports()</a><a href="excel-type.html">excelType</a></footer>
+</article>
+</main>
+</body>
+</html>

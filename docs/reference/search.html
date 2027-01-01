@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="search"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#browsing">Browsing</a></p>
+<h1>Search</h1>
+<p>Select <strong>Search columns</strong> (the magnifying glass) and type in a search field. As you type, AstraGrid searches across all pages and shows the first page of matches.</p>
+<figure>
+  <figcaption>Type <code>Sto</code> under Category to find Storage.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<p>A match must start with what you type. For example, <code>12</code> finds <code>120</code> and skips <code>312</code>. For dates, try a year (<code>2026</code>), month (<code>2026-12</code>) or full date (<code>2026-12-13</code>).</p>
+<p>Fill in a second field to narrow the results. Delete the text in a field to clear it. The clear button empties every field. Closing the search row clears them too.</p>
+<p>The total counts rows that match both your SQL filters and the current searches. It can appear a moment after the rows.</p>
+<p>If a search fails, AstraGrid removes the old rows and disables row actions and downloads. Choose <strong>Retry</strong> to request the same search again, or change the search text.</p>
+<p>With <a href="labels.html">labels</a>, users search for the text they see. With a <a href="formatter.html">JavaScript formatter</a>, they search the original value. For example, type <code>514</code> if the query returns <code>5145550101</code> and the grid displays <code>(514) 555-0101</code>.</p>
+<footer><a href="../index.html#browsing">← Browsing</a><a href="sort.html">Sort</a><a href="search-height.html">searchHeight</a><a href="refresh.html">AstraGrid.refresh()</a></footer>
+</article>
+</main>
+</body>
+</html>

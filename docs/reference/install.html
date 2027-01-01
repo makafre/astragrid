@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="install"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" aria-current="page" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#integration">Site integration</a></p>
+<h1>Installation</h1>
+<p>Copy the <code>astragrid/</code> folder to <code>assets/astragrid/</code> on your site. Keep its contents together. No build step is required.</p>
+<dl>
+  <div><dt>Server</dt><dd>Use PHP 8.4, 8.5 or 8.6 with <code>mysqli</code>, mysqlnd and PHP sessions.</dd></div>
+  <div><dt>Browser</dt><dd>Serve the page and the AstraGrid folder from the same origin. Make sure the PHP session cookie covers both paths.</dd></div>
+  <div><dt>Add and Edit</dt><dd>Use Sodium and a transactional table with a unique <code>AUTO_INCREMENT</code> key. See <a href="write-to.html">writeTo()</a>.</dd></div>
+</dl>
+<h2>Connect to MySQL</h2>
+<p>Copy <code>config.sample.php</code> to <code>config.php</code> in <code>assets/astragrid/</code>. Replace the host, user, password and database below with your test connection details. If your site already creates a <code>mysqli</code> connection, return that connection instead. You can use any variable name.</p>
+<pre><code>&lt;?php
+
+// Copy this file to config.php and enter your database settings.
+$connection = new mysqli('127.0.0.1', 'your_user', 'your_password', 'your_database');
+$connection-&gt;set_charset('utf8mb4');
+
+AstraGrid::configure(theme: 'dark', language: 'en');
+
+return $connection;</code></pre>
+<p><code>AstraGrid.php</code> loads this file. Keep it free of HTML and other output. AstraGrid uses one connection per request and starts a session if your site hasn’t already started one.</p>
+<p>Next, <a href="start.html">create your first grid</a>. The example uses the dark theme and English controls from this configuration.</p>
+<figure>
+  <figcaption>Try the dark theme and download the sample products.</figcaption>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#integration">← Site integration</a><a href="start.html">Create your first grid</a><a href="configure.html">AstraGrid::configure()</a><a href="../troubleshooting.html">Troubleshooting</a></footer>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid width · AstraGrid</title>
+  <link rel="stylesheet" href="../reference.css">
+  <script defer src="../guide.js"></script>
+  <script defer src="../demo.js" data-theme="dark" data-example="width"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="Guide">
+    <a class="brand" href="../index.html">AstraGrid</a>
+    <small class="version"></small>
+    <span class="guide-label">Developer guide</span>
+    <a class="install" href="install.html">Install</a>
+    <a href="../index.html#reference"><span class="full">Functions and settings</span><span class="short">Index</span></a>
+  </nav>
+</header>
+<main>
+<article>
+<p><a href="../index.html#layout">Layout</a> · <a href="layout.html">layout()</a></p>
+<h1>width</h1>
+<p>Set the maximum width of the whole grid. This example stops at 500 pixels.</p>
+<pre><code>$grid-&gt;layout(width: 500);</code></pre>
+<dl>
+  <div><dt>Default</dt><dd>Container width</dd></div>
+  <div><dt>Values</dt><dd>A positive whole number of pixels.</dd></div>
+</dl>
+<p>If the available space is narrower, the grid shrinks to fit. To resize just one field, use <a href="column-width.html">column width</a>.</p>
+<figure>
+  <php-grid data-name="products" lang="en">Enable JavaScript to try this example.</php-grid>
+</figure>
+<footer><a href="../index.html#layout">← Layout</a><a href="layout.html">layout()</a><a href="configure.html">AstraGrid::configure()</a></footer>
+</article>
+</main>
+</body>
+</html>
